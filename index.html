@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="sv"><head>
+<html lang="sv" class="dark"><head>
   
 
   <meta charset="UTF-8">
@@ -94,17 +94,26 @@
             <path d="M9 15l3 3 3-3"></path>
           </svg>
         </span>
-        <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-slate-50 truncate">
-          Laboration 2 — OSPF Vägval
-        </h1>
+        <h1 data-i18n="appTitle" class="text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-slate-50 truncate">Laboration 2 — OSPF Vägval</h1>
       </div>
 
       <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-        <button id="theme-toggle-btn" type="button" class="inline-flex items-center gap-2 px-3 py-2 text-xs sm:text-sm font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500" aria-label="Växla mellan ljust och mörkt läge">
-          <svg id="theme-icon-moon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <!-- Language Switcher (SV / EN) -->
+        <div class="inline-flex items-center p-0.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 shrink-0" role="group" data-i18n-aria-label="langGroupAria" aria-label="Välj språk">
+          <button id="lang-sv-btn" type="button" aria-pressed="true" class="px-2.5 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm">
+            SV
+          </button>
+          <button id="lang-en-btn" type="button" aria-pressed="false" class="px-2.5 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+            EN
+          </button>
+        </div>
+
+        <!-- Theme Toggle -->
+        <button id="theme-toggle-btn" type="button" class="inline-flex items-center gap-2 px-3 py-2 text-xs sm:text-sm font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500" data-i18n-aria-label="themeToggleAria" aria-label="Växla mellan ljust och mörkt läge">
+          <svg id="theme-icon-moon" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
-          <svg id="theme-icon-sun" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg id="theme-icon-sun" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="5"></circle>
             <line x1="12" y1="1" x2="12" y2="3"></line>
             <line x1="12" y1="21" x2="12" y2="23"></line>
@@ -115,9 +124,10 @@
             <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
             <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
           </svg>
-          <span id="theme-toggle-label">Mörkt läge</span>
+          <span id="theme-toggle-label">Ljust läge</span>
         </button>
 
+        <!-- Teacher Self-Download Button (removed automatically on download) -->
         
       </div>
     </div>
@@ -127,32 +137,26 @@
   <main class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
 
     <!-- Top Two-Zone Interactive Sandbox -->
-    <section class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-stretch" aria-label="Simulator och konsol">
+    <section class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-stretch" data-i18n-aria-label="sandboxAria" aria-label="Simulator och konsol">
 
       <!-- Left Zone: Interactive Topology -->
       <div class="xl:col-span-7 flex flex-col bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
         <!-- Topology Toolbar -->
         <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 class="text-base font-semibold text-slate-900 dark:text-slate-50">
-              Nätverkstopologi (OSPF Area 0)
-            </h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-              Välj kostnad (1–9) på varje länk eller klicka på saxen/linjen för att simulera länkavbrott.
-            </p>
+            <h2 data-i18n="topologyTitle" class="text-base font-semibold text-slate-900 dark:text-slate-50">Nätverkstopologi (OSPF Area 0)</h2>
+            <p data-i18n="topologySubtitle" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Välj kostnad (1–9) på varje länk eller klicka på saxen/linjen för att simulera länkavbrott.</p>
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
-            <button id="toggle-interfaces-btn" type="button" aria-pressed="false" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
-              Visa interface
-            </button>
+            <button id="toggle-interfaces-btn" type="button" aria-pressed="false" data-i18n="showInterfaces" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">Visa interface</button>
 
             <button id="reset-topology-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
               <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
                 <path d="M3 3v5h5"></path>
               </svg>
-              Återställ alla kostnader till 1 &amp; återställ länkar
+              <span data-i18n="resetTopology">Återställ alla kostnader till 1 &amp; återställ länkar</span>
             </button>
           </div>
         </div>
@@ -160,7 +164,7 @@
         <!-- SVG Canvas Wrapper -->
         <div class="p-3 sm:p-4 flex-1 flex flex-col justify-center topology-grid">
           <div id="topology-stage" class="relative w-full aspect-[9/5] select-none">
-            <svg id="topology-svg" viewBox="0 0 900 500" class="w-full h-full block overflow-visible" role="img" aria-label="OSPF-nätverkstopologi med routrar A till H">
+            <svg id="topology-svg" viewBox="0 0 900 500" class="w-full h-full block overflow-visible" role="img" data-i18n-aria-label="topologySvgAria" aria-label="OSPF-nätverkstopologi med routrar A till H">
               <defs>
                 <!-- filterUnits="userSpaceOnUse" prevents horizontal lines (height=0) from collapsing/clipping -->
                 <filter id="route-glow" filterUnits="userSpaceOnUse" x="-50" y="-50" width="1000" height="600">
@@ -189,15 +193,15 @@
           <div class="flex flex-wrap items-center gap-4 text-slate-600 dark:text-slate-400 shrink-0">
             <span class="inline-flex items-center gap-1.5">
               <span class="w-4 h-0.5 bg-slate-400 dark:bg-slate-500 inline-block"></span>
-              Aktiv länk
+              <span data-i18n="legendActive">Aktiv länk</span>
             </span>
             <span class="inline-flex items-center gap-1.5">
               <span class="w-4 h-1.5 bg-orange-600 rounded-full inline-block"></span>
-              Vald väg
+              <span data-i18n="legendSelected">Vald väg</span>
             </span>
             <span class="inline-flex items-center gap-1.5">
               <span class="w-4 h-0.5 border-t-2 border-dashed border-red-500 inline-block"></span>
-              Avklippt länk
+              <span data-i18n="legendCut">Avklippt länk</span>
             </span>
           </div>
         </div>
@@ -207,15 +211,11 @@
       <div class="xl:col-span-5 flex flex-col bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
         <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 class="text-base font-semibold text-slate-900 dark:text-slate-50">
-              Router A — Cisco IOS CLI
-            </h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-              Använd Pil upp (↑) för föregående kommando · Tab för komplettering
-            </p>
+            <h2 data-i18n="cliTitle" class="text-base font-semibold text-slate-900 dark:text-slate-50">Router A — Cisco IOS CLI</h2>
+            <p data-i18n="cliSubtitle" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Använd Pil upp (↑) för föregående kommando · Tab för komplettering</p>
           </div>
 
-          <button id="fast-mode-toggle-btn" type="button" aria-pressed="false" title="Av: 2 sekunder per hopp (standard) · På: 150 ms per hopp" class="inline-flex items-center gap-2 px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
+          <button id="fast-mode-toggle-btn" type="button" aria-pressed="false" data-i18n-title="fastModeTitle" title="Av: 2 sekunder per hopp (standard) · På: 150 ms per hopp" class="inline-flex items-center gap-2 px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
             </svg>
@@ -223,25 +223,21 @@
           </button>
         </div>
 
-        <!-- Terminal Window -->
+        <!-- Terminal Window (Fixed height to prevent layout shifts on clear/output) -->
         <div id="cli-container" class="h-[460px] xl:h-[500px] bg-[#0B111E] text-slate-100 font-mono text-[13px] leading-relaxed p-4 overflow-y-auto cli-scroll cursor-text flex flex-col">
           <div id="cli-output" class="space-y-1.5 break-words whitespace-pre-wrap"></div>
 
           <form id="cli-form" class="flex items-center gap-1.5 mt-2 shrink-0" autocomplete="off">
             <label for="cli-input" id="cli-prompt-label" class="text-emerald-400 font-semibold select-none shrink-0">A#</label>
-            <input id="cli-input" type="text" spellcheck="false" autocapitalize="off" autocorrect="off" class="flex-1 bg-transparent border-none outline-none text-slate-100 placeholder-slate-500 font-mono text-[13px] caret-emerald-400 disabled:opacity-50 disabled:cursor-wait" placeholder="Skriv t.ex. traceroute 192.168.1.1" aria-label="Kommandorad för Router A" value="">
+            <input id="cli-input" type="text" spellcheck="false" autocapitalize="off" autocorrect="off" class="flex-1 bg-transparent border-none outline-none text-slate-100 placeholder-slate-500 font-mono text-[13px] caret-emerald-400 disabled:opacity-50 disabled:cursor-wait" placeholder="Skriv t.ex. traceroute 192.168.1.1" data-i18n-aria-label="cliInputAria" aria-label="Kommandorad för Router A" value="">
           </form>
         </div>
 
         <!-- Quick Commands Bar -->
         <div class="px-4 py-3.5 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60">
           <div class="flex items-center justify-between gap-2 mb-2 min-h-[1rem]">
-            <span class="text-xs font-medium text-slate-500 dark:text-slate-400 whitespace-nowrap">
-              Snabbkommandon
-            </span>
-            <span id="cli-busy-hint" class="text-xs font-medium text-orange-600 dark:text-orange-400 whitespace-nowrap truncate hidden">
-              Spårar väg... vänta tills traceroute är klar
-            </span>
+            <span data-i18n="quickCommands" class="text-xs font-medium text-slate-500 dark:text-slate-400 whitespace-nowrap">Snabbkommandon</span>
+            <span id="cli-busy-hint" data-i18n="cliBusyHint" class="hidden text-xs font-medium text-orange-600 dark:text-orange-400 whitespace-nowrap truncate">Spårar väg... vänta tills traceroute är klar</span>
           </div>
           <div class="flex flex-wrap gap-1.5">
             <button type="button" data-cmd="ping 192.168.1.1" class="quick-cmd-btn px-2.5 py-1.5 text-xs font-mono rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-blue-400 dark:hover:border-blue-500 hover:text-blue-700 dark:hover:text-blue-300 disabled:opacity-45 disabled:cursor-not-allowed transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
@@ -268,19 +264,13 @@
     </section>
 
     <!-- Bottom Section: IP Addressing Reference Table -->
-    <section class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden" aria-label="Referenstabell för IP-adressering">
+    <section class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden" data-i18n-aria-label="ipTableAria" aria-label="Referenstabell för IP-adressering">
       <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-baseline justify-between gap-2">
         <div>
-          <h2 class="text-base font-semibold text-slate-900 dark:text-slate-50">
-            Referenstabell för IP-adressering
-          </h2>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            Jämför IP-adresserna från din traceroute med tabellen nedan. Adresser från senaste traceroute markeras automatiskt.
-          </p>
+          <h2 data-i18n="ipTableTitle" class="text-base font-semibold text-slate-900 dark:text-slate-50">Referenstabell för IP-adressering</h2>
+          <p data-i18n="ipTableSubtitle" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Jämför IP-adresserna från din traceroute med tabellen nedan. Adresser från senaste traceroute markeras automatiskt.</p>
         </div>
-        <div class="text-xs text-slate-500 dark:text-slate-400">
-          11 fysiska /30-länkar · 2 virtuella Loopback-interface
-        </div>
+        <div data-i18n="ipTableMeta" class="text-xs text-slate-500 dark:text-slate-400">11 fysiska /30-länkar · 2 virtuella Loopback-interface</div>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-200 dark:divide-slate-800">
@@ -289,13 +279,13 @@
           <table class="w-full text-left border-collapse text-sm">
             <thead>
               <tr class="bg-slate-50 dark:bg-slate-950/60 border-b border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-400">
-                <th class="py-3 px-4">Länk</th>
-                <th class="py-3 px-4">Nät (/30)</th>
-                <th class="py-3 px-4">Router &amp; Interface</th>
-                <th class="py-3 px-4">IP-adress</th>
-                <th class="py-3 px-4">Router &amp; Interface</th>
-                <th class="py-3 px-4">IP-adress</th>
-                <th class="py-3 px-4 text-right">Kostnad &amp; Status</th>
+                <th data-i18n="colLink" class="py-3 px-4">Länk</th>
+                <th data-i18n="colNetwork" class="py-3 px-4">Nät (/30)</th>
+                <th data-i18n="colRouterIface" class="py-3 px-4">Router &amp; Interface</th>
+                <th data-i18n="colIp" class="py-3 px-4">IP-adress</th>
+                <th data-i18n="colRouterIface" class="py-3 px-4">Router &amp; Interface</th>
+                <th data-i18n="colIp" class="py-3 px-4">IP-adress</th>
+                <th data-i18n="colCostStatus" class="py-3 px-4 text-right">Kostnad &amp; Status</th>
               </tr>
             </thead>
             <tbody id="ip-table-body" class="divide-y divide-slate-100 dark:divide-slate-800/80"></tbody>
@@ -305,16 +295,14 @@
         <!-- Loopback Interfaces Companion Column -->
         <div class="lg:col-span-3 p-5 flex flex-col justify-between gap-6 bg-slate-50/40 dark:bg-slate-950/30">
           <div>
-            <h3 class="text-sm font-semibold text-slate-900 dark:text-slate-100 mb-3">
-              Virtuella interface (Loopbacks)
-            </h3>
+            <h3 data-i18n="loopbacksTitle" class="text-sm font-semibold text-slate-900 dark:text-slate-100 mb-3">Virtuella interface (Loopbacks)</h3>
             <div class="overflow-x-auto border border-slate-200 dark:border-slate-800 rounded-lg bg-white dark:bg-slate-900">
               <table class="w-full text-left border-collapse text-sm">
                 <thead>
                   <tr class="bg-slate-50 dark:bg-slate-950/60 border-b border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-400">
-                    <th class="py-2.5 px-3">Router</th>
-                    <th class="py-2.5 px-3">Interface</th>
-                    <th class="py-2.5 px-3">IP-adress</th>
+                    <th data-i18n="colRouter" class="py-2.5 px-3">Router</th>
+                    <th data-i18n="colInterface" class="py-2.5 px-3">Interface</th>
+                    <th data-i18n="colIp" class="py-2.5 px-3">IP-adress</th>
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100 dark:divide-slate-800/80 font-mono text-xs tabular-nums">
@@ -334,15 +322,9 @@
           </div>
 
           <div class="text-xs text-slate-600 dark:text-slate-400 space-y-2 leading-relaxed">
-            <p class="font-semibold text-slate-800 dark:text-slate-200">
-              Tips vid tolkning av traceroute
-            </p>
-            <p>
-              Varje rad i en traceroute visar IP-adressen på det <strong class="font-medium text-slate-800 dark:text-slate-200">inkommande interfacet</strong> på den router som paketet anländer till.
-            </p>
-            <p>
-              Vid flera vägar med identisk lägsta OSPF-kostnad (ECMP) växlar <span class="font-mono text-slate-800 dark:text-slate-200">traceroute 192.168.1.1</span> mellan de likvärdiga vägarna varje gång kommandot körs.
-            </p>
+            <p data-i18n="tipsHeading" class="font-semibold text-slate-800 dark:text-slate-200">Tips vid tolkning av traceroute</p>
+            <p data-i18n-html="tipsBody1">Varje rad i en traceroute visar IP-adressen på det <strong class="font-medium text-slate-800 dark:text-slate-200">inkommande interfacet</strong> på den router som paketet anländer till.</p>
+            <p data-i18n-html="tipsBody2">Vid flera vägar med identisk lägsta OSPF-kostnad (ECMP) växlar <span class="font-mono text-slate-800 dark:text-slate-200">traceroute 192.168.1.1</span> mellan de likvärdiga vägarna varje gång kommandot körs.</p>
           </div>
         </div>
       </div>
@@ -354,7 +336,165 @@
       'use strict';
 
       // =========================================================================
-      // 1. TOPOLOGY DATA (EXACT COORDINATES, INTERFACES & /30 IP ADDRESSING)
+      // 1. TRANSLATIONS (SVENSKA DEFAULT & ENGLISH)
+      // =========================================================================
+      const TRANSLATIONS = {
+        sv: {
+          pageTitle: 'Laboration 2 - OSPF Vägval',
+          appTitle: 'Laboration 2 — OSPF Vägval',
+          langGroupAria: 'Välj språk',
+          themeToggleAria: 'Växla mellan ljust och mörkt läge',
+          lightMode: 'Ljust läge',
+          darkMode: 'Mörkt läge',
+          downloadBtn: 'Ladda ned index.html (För lärare)',
+          downloadedBtn: 'Nedladdad ✓',
+          sandboxAria: 'Simulator och konsol',
+          topologyTitle: 'Nätverkstopologi (OSPF Area 0)',
+          topologySubtitle: 'Välj kostnad (1–9) på varje länk eller klicka på saxen/linjen för att simulera länkavbrott.',
+          showInterfaces: 'Visa interface',
+          resetTopology: 'Återställ alla kostnader till 1 & återställ länkar',
+          topologySvgAria: 'OSPF-nätverkstopologi med routrar A till H',
+          legendActive: 'Aktiv länk',
+          legendSelected: 'Vald väg',
+          legendCut: 'Avklippt länk',
+          cliTitle: 'Router A — Cisco IOS CLI',
+          cliSubtitle: 'Använd Pil upp (↑) för föregående kommando · Tab för komplettering',
+          fastModeOff: 'Snabbläge: Av',
+          fastModeOn: 'Snabbläge: På',
+          fastModeTitle: 'Av: 2 sekunder per hopp (standard) · På: 150 ms per hopp',
+          cliPlaceholder: 'Skriv t.ex. traceroute 192.168.1.1',
+          cliPlaceholderBusy: 'Traceroute pågår...',
+          cliInputAria: 'Kommandorad för Router A',
+          quickCommands: 'Snabbkommandon',
+          cliBusyHint: 'Spårar väg... vänta tills traceroute är klar',
+          ipTableAria: 'Referenstabell för IP-adressering',
+          ipTableTitle: 'Referenstabell för IP-adressering',
+          ipTableSubtitle: 'Jämför IP-adresserna från din traceroute med tabellen nedan. Adresser från senaste traceroute markeras automatiskt.',
+          ipTableMeta: '11 fysiska /30-länkar · 2 virtuella Loopback-interface',
+          colLink: 'Länk',
+          colNetwork: 'Nät (/30)',
+          colRouterIface: 'Router & Interface',
+          colIp: 'IP-adress',
+          colCostStatus: 'Kostnad & Status',
+          loopbacksTitle: 'Virtuella interface (Loopbacks)',
+          colRouter: 'Router',
+          colInterface: 'Interface',
+          tipsHeading: 'Tips vid tolkning av traceroute',
+          tipsBody1: 'Varje rad i en traceroute visar IP-adressen på det <strong class="font-medium text-slate-800 dark:text-slate-200">inkommande interfacet</strong> på den router som paketet anländer till.',
+          tipsBody2: 'Vid flera vägar med identisk lägsta OSPF-kostnad (ECMP) växlar <span class="font-mono text-slate-800 dark:text-slate-200">traceroute 192.168.1.1</span> mellan de likvärdiga vägarna varje gång kommandot körs.',
+          tableCost: (c) => `Kostnad ${c}`,
+          tableCut: 'Avklippt (nere)',
+          linkTitleActive: (id, cost) => `Klicka för att klippa länk ${id} (kostnad ${cost})`,
+          linkTitleCut: (id) => `Klicka för att återställa länk ${id}`,
+          costSelectAria: (id) => `OSPF-kostnad för länk ${id}`,
+          costSelectTitle: (id) => `OSPF-kostnad länk ${id} (båda riktningar)`,
+          cutBtnAriaActive: (id) => `Klipp av länk ${id}`,
+          cutBtnAriaCut: (id) => `Återställ länk ${id}`,
+          cutBtnTitleActive: (id) => `Simulera länkavbrott (${id})`,
+          cutBtnTitleCut: (id) => `Återställ länk (${id})`,
+          routeStatusIdle: 'Kör <span class="font-mono text-slate-900 dark:text-slate-100">traceroute 192.168.1.1</span> i Router A:s konsol för att se valt OSPF-vägval.',
+          routeStatusTracingPrefix: (ip) => `Spårar ${ip}:`,
+          routeStatusSendingFromA: 'Skickar paket från Router A...',
+          routeStatusHop: (n, total, from, to) => `Hopp ${n} av ${total}: ${from} → ${to}...`,
+          routeStatusTotalCost: 'Total kostnad:',
+          routeStatusEcmp: (idx, count) => ` · ECMP aktiv: väg ${idx} av ${count} (kör igen för att växla)`,
+          routeStatusUnique: ' · Unik billigaste väg',
+          cliWelcomeLine2: 'Tillgängliga kommandon: ping <ip>, traceroute <ip>, show ip route, clear, help',
+          cliWelcomeLine3: 'Exempel: traceroute 192.168.1.1  (tryck Pil upp + Enter för att testa ECMP)',
+          cliIncompletePing: '% Incomplete command. Använd: ping <ip-adress>',
+          cliIncompleteTrace: '% Incomplete command. Använd: traceroute <ip-adress>',
+          cliUnreachableDown: (ip) => `% Destination ${ip} ej nåbar (länken är avklippt/nere).`,
+          cliUnreachableNoRoute: (ip) => `% Destination ${ip} ej nåbar (ingen giltig OSPF-väg).`,
+          cliUnknownCmd: (cmd) => `% Unknown command "${cmd}". Skriv "help" för lista över kommandon.`,
+          cliHelpHeader: 'Tillgängliga kommandon på Router A:',
+          cliHelpPing: '  ping <ip>           Skicka 5 ICMP Echo-paket till angiven IP-adress',
+          cliHelpTrace: '  traceroute <ip>     Spåra OSPF-vägen hopp för hopp (växlar vid ECMP)',
+          cliHelpRoute: '  show ip route       Visa Router A:s aktuella OSPF-routingtabell',
+          cliHelpClear: '  clear               Rensa terminalfönstret',
+          cliHelpHelp: '  help                Visa denna hjälptext',
+        },
+        en: {
+          pageTitle: 'Lab 2 - OSPF Routing',
+          appTitle: 'Lab 2 — OSPF Routing',
+          langGroupAria: 'Select language',
+          themeToggleAria: 'Toggle between light and dark mode',
+          lightMode: 'Light mode',
+          darkMode: 'Dark mode',
+          downloadBtn: 'Download index.html (For teachers)',
+          downloadedBtn: 'Downloaded ✓',
+          sandboxAria: 'Simulator and console',
+          topologyTitle: 'Network Topology (OSPF Area 0)',
+          topologySubtitle: 'Choose cost (1–9) on each link or click the scissors/line to simulate a link failure.',
+          showInterfaces: 'Show interfaces',
+          resetTopology: 'Reset all costs to 1 & restore links',
+          topologySvgAria: 'OSPF network topology with routers A to H',
+          legendActive: 'Active link',
+          legendSelected: 'Selected path',
+          legendCut: 'Cut link',
+          cliTitle: 'Router A — Cisco IOS CLI',
+          cliSubtitle: 'Use Up Arrow (↑) for previous command · Tab to autocomplete',
+          fastModeOff: 'Fast mode: Off',
+          fastModeOn: 'Fast mode: On',
+          fastModeTitle: 'Off: 2 seconds per hop (default) · On: 150 ms per hop',
+          cliPlaceholder: 'Type e.g. traceroute 192.168.1.1',
+          cliPlaceholderBusy: 'Traceroute in progress...',
+          cliInputAria: 'Command line for Router A',
+          quickCommands: 'Quick commands',
+          cliBusyHint: 'Tracing route... wait until traceroute completes',
+          ipTableAria: 'IP Addressing Reference Table',
+          ipTableTitle: 'IP Addressing Reference Table',
+          ipTableSubtitle: 'Compare the IP addresses from your traceroute with the table below. Addresses from the latest traceroute are highlighted automatically.',
+          ipTableMeta: '11 physical /30 links · 2 virtual Loopback interfaces',
+          colLink: 'Link',
+          colNetwork: 'Network (/30)',
+          colRouterIface: 'Router & Interface',
+          colIp: 'IP Address',
+          colCostStatus: 'Cost & Status',
+          loopbacksTitle: 'Virtual Interfaces (Loopbacks)',
+          colRouter: 'Router',
+          colInterface: 'Interface',
+          tipsHeading: 'Tips for reading traceroute',
+          tipsBody1: 'Each line in a traceroute displays the IP address of the <strong class="font-medium text-slate-800 dark:text-slate-200">incoming interface</strong> on the router where the packet arrives.',
+          tipsBody2: 'When multiple paths share the same lowest OSPF cost (ECMP), <span class="font-mono text-slate-800 dark:text-slate-200">traceroute 192.168.1.1</span> alternates between the equal-cost paths each time the command is run.',
+          tableCost: (c) => `Cost ${c}`,
+          tableCut: 'Cut (down)',
+          linkTitleActive: (id, cost) => `Click to cut link ${id} (cost ${cost})`,
+          linkTitleCut: (id) => `Click to restore link ${id}`,
+          costSelectAria: (id) => `OSPF cost for link ${id}`,
+          costSelectTitle: (id) => `OSPF cost link ${id} (both directions)`,
+          cutBtnAriaActive: (id) => `Cut link ${id}`,
+          cutBtnAriaCut: (id) => `Restore link ${id}`,
+          cutBtnTitleActive: (id) => `Simulate link failure (${id})`,
+          cutBtnTitleCut: (id) => `Restore link (${id})`,
+          routeStatusIdle: 'Run <span class="font-mono text-slate-900 dark:text-slate-100">traceroute 192.168.1.1</span> in Router A\'s console to see the selected OSPF path.',
+          routeStatusTracingPrefix: (ip) => `Tracing ${ip}:`,
+          routeStatusSendingFromA: 'Sending packet from Router A...',
+          routeStatusHop: (n, total, from, to) => `Hop ${n} of ${total}: ${from} → ${to}...`,
+          routeStatusTotalCost: 'Total cost:',
+          routeStatusEcmp: (idx, count) => ` · ECMP active: path ${idx} of ${count} (run again to alternate)`,
+          routeStatusUnique: ' · Unique lowest-cost path',
+          cliWelcomeLine2: 'Available commands: ping <ip>, traceroute <ip>, show ip route, clear, help',
+          cliWelcomeLine3: 'Example: traceroute 192.168.1.1  (press Up Arrow + Enter to test ECMP)',
+          cliIncompletePing: '% Incomplete command. Usage: ping <ip-address>',
+          cliIncompleteTrace: '% Incomplete command. Usage: traceroute <ip-address>',
+          cliUnreachableDown: (ip) => `% Destination ${ip} unreachable (link is cut/down).`,
+          cliUnreachableNoRoute: (ip) => `% Destination ${ip} unreachable (no valid OSPF route).`,
+          cliUnknownCmd: (cmd) => `% Unknown command "${cmd}". Type "help" for a list of commands.`,
+          cliHelpHeader: 'Available commands on Router A:',
+          cliHelpPing: '  ping <ip>           Send 5 ICMP Echo packets to the specified IP address',
+          cliHelpTrace: '  traceroute <ip>     Trace the OSPF path hop by hop (alternates on ECMP)',
+          cliHelpRoute: '  show ip route       Display Router A\'s current OSPF routing table',
+          cliHelpClear: '  clear               Clear the terminal window',
+          cliHelpHelp: '  help                Display this help text',
+        },
+      };
+
+      function t(key) {
+        return TRANSLATIONS[state.lang][key];
+      }
+
+      // =========================================================================
+      // 2. TOPOLOGY DATA (EXACT COORDINATES, INTERFACES & /30 IP ADDRESSING)
       // =========================================================================
       const ROUTERS = {
         A: { id: 'A', x: 100, y: 250, loopback: { iface: 'Lo1', ip: '172.16.1.1' } },
@@ -382,20 +522,22 @@
       ];
 
       // =========================================================================
-      // 2. APPLICATION STATE
+      // 3. APPLICATION STATE (DEFAULT: SWEDISH + DARK MODE + SLOW TRACE)
       // =========================================================================
       const state = {
+        lang: 'sv',
+        darkMode: true,
         links: INITIAL_LINKS.map((l) => ({ ...l, cost: 1, active: true })),
         showInterfaces: false,
-        fastMode: false, // Standard: Långsamt läge (2000 ms per hopp)
-        darkMode: false,
+        fastMode: false,
         isTracing: false,
         traceSessionId: 0,
-        activeTrace: null, // { commandLabel, targetIp, path, linkIds, hopIps, totalCost, ecmpIndex, ecmpCount, inProgress, currentStepText }
+        activeTrace: null,
         ecmpCounters: {},
         cmdHistory: [],
         historyCursor: -1,
         draftInput: '',
+        cliHasUserOutput: false,
         activeAnimFrame: null,
       };
 
@@ -455,7 +597,7 @@
       }
 
       // =========================================================================
-      // 3. OSPF DIJKSTRA & ECMP ROUTING ENGINE (RFC 2328 / CISCO IOS FAITHFUL)
+      // 4. OSPF DIJKSTRA & ECMP ROUTING ENGINE (RFC 2328 / CISCO IOS FAITHFUL)
       // =========================================================================
       function runDijkstraFromA() {
         const adj = {};
@@ -652,7 +794,7 @@
       }
 
       // =========================================================================
-      // 4. SVG & INTERACTIVE TOPOLOGY RENDERING (HORIZONTAL-SAFE HIGH CONTRAST)
+      // 5. SVG & INTERACTIVE TOPOLOGY RENDERING (HORIZONTAL-SAFE HIGH CONTRAST)
       // =========================================================================
       const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -700,7 +842,6 @@
             }
           }
 
-          // Wide invisible click target for toggling link cut/restore
           const hitLine = createSvgEl('line', {
             x1,
             y1,
@@ -713,12 +854,11 @@
           hitLine.addEventListener('click', () => toggleLinkActive(link.id));
           const hitTitle = createSvgEl('title');
           hitTitle.textContent = link.active
-            ? `Klicka för att klippa länk ${link.id} (kostnad ${link.cost})`
-            : `Klicka för att återställa länk ${link.id}`;
+            ? t('linkTitleActive')(link.id, link.cost)
+            : t('linkTitleCut')(link.id);
           hitLine.appendChild(hitTitle);
 
           if (!link.active) {
-            // Broken / Cut link
             const cutLine = createSvgEl('line', {
               x1,
               y1,
@@ -732,8 +872,6 @@
             });
             linksLayer.appendChild(cutLine);
           } else if (isHighlighted) {
-            // Layered physical geometry: identical rendering on BOTH horizontal (B-C, E-F, G-H) and diagonal links!
-            // 1. Soft outer glow halo line (no objectBoundingBox clipping)
             const outerHalo = createSvgEl('line', {
               x1,
               y1,
@@ -747,7 +885,6 @@
             });
             linksLayer.appendChild(outerHalo);
 
-            // 2. Bold saturated deep orange-red base line (high contrast in both Light and Dark mode)
             const baseActiveLine = createSvgEl('line', {
               x1,
               y1,
@@ -761,7 +898,6 @@
             });
             linksLayer.appendChild(baseActiveLine);
 
-            // 3. Crisp animated white dashes seated directly on top of the dark orange/red base line
             const flowLine = createSvgEl('line', {
               x1,
               y1,
@@ -774,7 +910,6 @@
             });
             linksLayer.appendChild(flowLine);
           } else {
-            // Standard idle link
             const idleLine = createSvgEl('line', {
               x1,
               y1,
@@ -832,7 +967,6 @@
             ifacesLayer.appendChild(vTxt);
           }
 
-          // HTML Midpoint Control (Cost selector 1–9 + Cut/Restore button)
           const mx = (rU.x + rV.x) / 2;
           const my = (rU.y + rV.y) / 2;
           const leftPct = (mx / 900) * 100;
@@ -869,8 +1003,8 @@
           }
 
           const select = document.createElement('select');
-          select.setAttribute('aria-label', `OSPF-kostnad för länk ${link.id}`);
-          select.title = `OSPF-kostnad länk ${link.id} (båda riktningar)`;
+          select.setAttribute('aria-label', t('costSelectAria')(link.id));
+          select.title = t('costSelectTitle')(link.id);
           select.className =
             'font-mono tabular-nums text-xs font-semibold pl-1.5 pr-1 py-0.5 bg-transparent outline-none cursor-pointer rounded-l-md ' +
             (!link.active
@@ -896,11 +1030,11 @@
           cutBtn.type = 'button';
           cutBtn.setAttribute(
             'aria-label',
-            link.active ? `Klipp av länk ${link.id}` : `Återställ länk ${link.id}`
+            link.active ? t('cutBtnAriaActive')(link.id) : t('cutBtnAriaCut')(link.id)
           );
           cutBtn.title = link.active
-            ? `Simulera länkavbrott (${link.id})`
-            : `Återställ länk (${link.id})`;
+            ? t('cutBtnTitleActive')(link.id)
+            : t('cutBtnTitleCut')(link.id);
           cutBtn.className =
             'px-1.5 py-1 border-l flex items-center justify-center rounded-r-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ' +
             (!link.active
@@ -1016,11 +1150,6 @@
         if (pulseLayer) pulseLayer.innerHTML = '';
       }
 
-      /**
-       * Animates a high-contrast light beam + glowing packet traveling along a single hop
-       * from fromRouterId -> toRouterId for durationMs. Resolves to true if completed,
-       * or false if cancelled by a topology change / reset.
-       */
       function animateSingleHopBeam(fromRouterId, toRouterId, durationMs, sessionId) {
         return new Promise((resolve) => {
           clearPulseLayer();
@@ -1034,7 +1163,6 @@
           const to = ROUTERS[toRouterId];
           const dark = state.darkMode;
 
-          // Growing beam halo (safe on horizontal lines — pure geometry)
           const beamHalo = createSvgEl('line', {
             x1: from.x,
             y1: from.y,
@@ -1046,7 +1174,6 @@
             opacity: dark ? 0.38 : 0.28,
           });
 
-          // Growing saturated orange-red beam body
           const beamBody = createSvgEl('line', {
             x1: from.x,
             y1: from.y,
@@ -1057,7 +1184,6 @@
             'stroke-linecap': 'round',
           });
 
-          // Bright inner white core inside the beam
           const beamCore = createSvgEl('line', {
             x1: from.x,
             y1: from.y,
@@ -1068,7 +1194,6 @@
             'stroke-linecap': 'round',
           });
 
-          // Leading packet orb halo + core
           const packetHalo = createSvgEl('circle', {
             cx: from.x,
             cy: from.y,
@@ -1103,7 +1228,6 @@
 
             const elapsed = now - startTime;
             const rawT = durationMs > 0 ? Math.min(elapsed / durationMs, 1) : 1;
-            // Smooth ease-in-out movement for clear visual tracking
             const easedT = rawT < 0.5
               ? 2 * rawT * rawT
               : 1 - Math.pow(-2 * rawT + 2, 2) / 2;
@@ -1214,7 +1338,7 @@
       }
 
       // =========================================================================
-      // 5. IP REFERENCE TABLE & STATUS BAR RENDERING
+      // 6. IP REFERENCE TABLE & STATUS BAR RENDERING
       // =========================================================================
       function renderIpTable() {
         const tbody = document.getElementById('ip-table-body');
@@ -1260,8 +1384,8 @@
             <td class="py-2.5 px-4 text-right text-xs whitespace-nowrap font-mono tabular-nums">
               ${
                 link.active
-                  ? `<span class="text-slate-700 dark:text-slate-300">Kostnad ${link.cost}</span>`
-                  : `<span class="font-sans font-semibold text-red-600 dark:text-red-400">Avklippt (nere)</span>`
+                  ? `<span class="text-slate-700 dark:text-slate-300">${t('tableCost')(link.cost)}</span>`
+                  : `<span class="font-sans font-semibold text-red-600 dark:text-red-400">${t('tableCut')}</span>`
               }
             </td>
           `;
@@ -1289,30 +1413,37 @@
         if (!bar) return;
 
         if (!state.activeTrace) {
-          bar.innerHTML =
-            'Kör <span class="font-mono text-slate-900 dark:text-slate-100">traceroute 192.168.1.1</span> i Router A:s konsol för att se valt OSPF-vägval.';
+          bar.innerHTML = t('routeStatusIdle');
           return;
         }
 
-        const t = state.activeTrace;
-        if (t.inProgress) {
+        const tr = state.activeTrace;
+        if (tr.inProgress) {
+          const stepText = tr.currentHopMeta
+            ? t('routeStatusHop')(
+                tr.currentHopMeta.hopNumber,
+                tr.currentHopMeta.total,
+                tr.currentHopMeta.from,
+                tr.currentHopMeta.to
+              )
+            : t('routeStatusSendingFromA');
           bar.innerHTML = `
-            <span class="text-orange-700 dark:text-orange-400 font-semibold">Spårar ${t.targetIp}:</span>
-            <span class="font-mono text-slate-900 dark:text-slate-100 ml-1">${t.currentStepText || t.path.join(' → ')}</span>
+            <span class="text-orange-700 dark:text-orange-400 font-semibold">${t('routeStatusTracingPrefix')(tr.targetIp)}</span>
+            <span class="font-mono text-slate-900 dark:text-slate-100 ml-1">${stepText}</span>
           `;
           return;
         }
 
-        const pathStr = t.path.join(' → ');
+        const pathStr = tr.path.join(' → ');
         const ecmpNote =
-          t.ecmpCount > 1
-            ? ` · ECMP aktiv: väg ${t.ecmpIndex + 1} av ${t.ecmpCount} (kör igen för att växla)`
-            : ' · Unik billigaste väg';
+          tr.ecmpCount > 1
+            ? t('routeStatusEcmp')(tr.ecmpIndex + 1, tr.ecmpCount)
+            : t('routeStatusUnique');
 
         bar.innerHTML = `
-          <span class="text-orange-700 dark:text-orange-400 font-semibold">${t.commandLabel} ${t.targetIp}:</span>
+          <span class="text-orange-700 dark:text-orange-400 font-semibold">${tr.commandLabel} ${tr.targetIp}:</span>
           <span class="font-mono text-slate-900 dark:text-slate-100 ml-1">${pathStr}</span>
-          <span class="text-slate-500 dark:text-slate-400 ml-1">· Total kostnad: <strong class="font-mono tabular-nums text-slate-800 dark:text-slate-200">${t.totalCost}</strong>${ecmpNote}</span>
+          <span class="text-slate-500 dark:text-slate-400 ml-1">· ${t('routeStatusTotalCost')} <strong class="font-mono tabular-nums text-slate-800 dark:text-slate-200">${tr.totalCost}</strong>${ecmpNote}</span>
         `;
       }
 
@@ -1323,7 +1454,7 @@
       }
 
       // =========================================================================
-      // 6. CLI LOCKING & TOPOLOGY MUTATIONS
+      // 7. CLI LOCKING & TOPOLOGY MUTATIONS
       // =========================================================================
       function setCliLocked(locked) {
         state.isTracing = locked;
@@ -1333,9 +1464,7 @@
 
         if (cliInput) {
           cliInput.disabled = locked;
-          cliInput.placeholder = locked
-            ? 'Traceroute pågår...'
-            : 'Skriv t.ex. traceroute 192.168.1.1';
+          cliInput.placeholder = locked ? t('cliPlaceholderBusy') : t('cliPlaceholder');
         }
         if (promptLabel) {
           promptLabel.classList.toggle('opacity-40', locked);
@@ -1393,7 +1522,7 @@
       }
 
       // =========================================================================
-      // 7. CISCO IOS CLI ENGINE (ROUTER A) WITH STEP-BY-STEP TRACEROUTE
+      // 8. CISCO IOS CLI ENGINE (ROUTER A) WITH STEP-BY-STEP TRACEROUTE
       // =========================================================================
       function appendCliLine(text, colorClass = 'text-slate-200') {
         const output = document.getElementById('cli-output');
@@ -1412,9 +1541,10 @@
         const output = document.getElementById('cli-output');
         if (!output) return;
         output.innerHTML = '';
+        state.cliHasUserOutput = false;
         appendCliLine('Cisco IOS Software — Router A (OSPF Process 1, Area 0)', 'text-sky-400 font-semibold');
-        appendCliLine('Tillgängliga kommandon: ping <ip>, traceroute <ip>, show ip route, clear, help', 'text-slate-400');
-        appendCliLine('Exempel: traceroute 192.168.1.1  (tryck Pil upp + Enter för att testa ECMP)', 'text-slate-400');
+        appendCliLine(t('cliWelcomeLine2'), 'text-slate-400');
+        appendCliLine(t('cliWelcomeLine3'), 'text-slate-400');
         appendCliLine('', 'text-slate-400');
       }
 
@@ -1424,7 +1554,7 @@
 
       function handlePing(targetIp) {
         if (!targetIp) {
-          appendCliLine('% Incomplete command. Använd: ping <ip-adress>', 'text-amber-400');
+          appendCliLine(t('cliIncompletePing'), 'text-amber-400');
           return;
         }
         if (!isValidIpv4Syntax(targetIp)) {
@@ -1469,6 +1599,7 @@
             ecmpIndex: 0,
             ecmpCount: res.paths.length,
             inProgress: false,
+            currentHopMeta: null,
           };
           renderAll();
           animateQuickPingPulse(chosenPath);
@@ -1477,7 +1608,7 @@
 
       async function handleTraceroute(targetIp) {
         if (!targetIp) {
-          appendCliLine('% Incomplete command. Använd: traceroute <ip-adress>', 'text-amber-400');
+          appendCliLine(t('cliIncompleteTrace'), 'text-amber-400');
           return;
         }
         if (!isValidIpv4Syntax(targetIp)) {
@@ -1487,7 +1618,6 @@
 
         const res = resolveOspfRoutes(targetIp);
         const sessionId = ++state.traceSessionId;
-        const hopDurationMs = state.fastMode ? 150 : 2000;
 
         appendCliLine('Type escape sequence to abort.', 'text-slate-300');
         appendCliLine(`Tracing the route to ${targetIp}`, 'text-slate-300');
@@ -1506,9 +1636,9 @@
           }
 
           if (res.reason === 'interface_down') {
-            appendCliLine(`% Destination ${targetIp} ej nåbar (länken är avklippt/nere).`, 'text-red-400');
+            appendCliLine(t('cliUnreachableDown')(targetIp), 'text-red-400');
           } else {
-            appendCliLine(`% Destination ${targetIp} ej nåbar (ingen giltig OSPF-väg).`, 'text-red-400');
+            appendCliLine(t('cliUnreachableNoRoute')(targetIp), 'text-red-400');
           }
 
           if (sessionId === state.traceSessionId) {
@@ -1529,6 +1659,7 @@
             ecmpIndex: 0,
             ecmpCount: 1,
             inProgress: false,
+            currentHopMeta: null,
           };
           renderAll();
           return;
@@ -1542,10 +1673,8 @@
         const chosenPath = res.paths[ecmpIndex];
         const hopDetails = getPathHopDetails(chosenPath);
 
-        // Lock CLI while step-by-step traceroute runs
         setCliLocked(true);
 
-        // Initialize progressive trace starting at Router A
         const revealedPath = ['A'];
         const revealedLinkIds = [];
         const revealedHopIps = [];
@@ -1560,16 +1689,20 @@
           ecmpIndex,
           ecmpCount: res.paths.length,
           inProgress: true,
-          currentStepText: `Skickar paket från Router A...`,
+          currentHopMeta: null,
         };
         renderAll();
 
-        // Execute each hop sequentially: animate beam -> light up link & router -> print CLI hop line
         for (let i = 0; i < hopDetails.length; i++) {
           const hop = hopDetails[i];
           const stepDuration = state.fastMode ? 150 : 2000;
 
-          state.activeTrace.currentStepText = `Hopp ${hop.hopNumber} av ${hopDetails.length}: ${hop.from} → ${hop.router}...`;
+          state.activeTrace.currentHopMeta = {
+            hopNumber: hop.hopNumber,
+            total: hopDetails.length,
+            from: hop.from,
+            to: hop.router,
+          };
           renderRouteStatusBar();
 
           const completed = await animateSingleHopBeam(hop.from, hop.router, stepDuration, sessionId);
@@ -1577,7 +1710,6 @@
             return;
           }
 
-          // Beam reached next router: light up traversed link & receiving router
           const traversedLink = getLinkBetween(hop.from, hop.router);
           if (traversedLink) {
             revealedLinkIds.push(traversedLink.id);
@@ -1587,7 +1719,6 @@
 
           renderAll();
 
-          // Print this router's traceroute line in the CLI at the exact moment of arrival
           const baseMs = hop.hopNumber * 2 + 2;
           const rtt1 = baseMs;
           const rtt2 = baseMs;
@@ -1598,10 +1729,9 @@
           );
         }
 
-        // Traceroute finished: finalize status and unlock CLI
         if (sessionId === state.traceSessionId) {
           state.activeTrace.inProgress = false;
-          state.activeTrace.currentStepText = '';
+          state.activeTrace.currentHopMeta = null;
           renderAll();
           setCliLocked(false);
         }
@@ -1663,12 +1793,12 @@
       }
 
       function handleHelp() {
-        appendCliLine('Tillgängliga kommandon på Router A:', 'text-sky-400 font-semibold');
-        appendCliLine('  ping <ip>           Skicka 5 ICMP Echo-paket till angiven IP-adress', 'text-slate-300');
-        appendCliLine('  traceroute <ip>     Spåra OSPF-vägen hopp för hopp (växlar vid ECMP)', 'text-slate-300');
-        appendCliLine('  show ip route       Visa Router A:s aktuella OSPF-routingtabell', 'text-slate-300');
-        appendCliLine('  clear               Rensa terminalfönstret', 'text-slate-300');
-        appendCliLine('  help                Visa denna hjälptext', 'text-slate-300');
+        appendCliLine(t('cliHelpHeader'), 'text-sky-400 font-semibold');
+        appendCliLine(t('cliHelpPing'), 'text-slate-300');
+        appendCliLine(t('cliHelpTrace'), 'text-slate-300');
+        appendCliLine(t('cliHelpRoute'), 'text-slate-300');
+        appendCliLine(t('cliHelpClear'), 'text-slate-300');
+        appendCliLine(t('cliHelpHelp'), 'text-slate-300');
       }
 
       function executeCommand(rawCmd) {
@@ -1679,6 +1809,7 @@
 
         if (!trimmed) return;
 
+        state.cliHasUserOutput = true;
         state.cmdHistory.push(trimmed);
         state.historyCursor = state.cmdHistory.length;
         state.draftInput = '';
@@ -1704,13 +1835,94 @@
         ) {
           handleShowIpRoute();
         } else {
-          appendCliLine(`% Unknown command "${trimmed}". Skriv "help" för lista över kommandon.`, 'text-red-400');
+          appendCliLine(t('cliUnknownCmd')(trimmed), 'text-red-400');
         }
       }
 
       // =========================================================================
-      // 8. FAST MODE, THEME TOGGLE & TEACHER SELF-DOWNLOAD
+      // 9. LANGUAGE, FAST MODE, THEME TOGGLE & TEACHER SELF-DOWNLOAD
       // =========================================================================
+      function applyLanguage(lang) {
+        state.lang = lang === 'en' ? 'en' : 'sv';
+        document.documentElement.lang = state.lang;
+        document.title = t('pageTitle');
+
+        // Update segmented SV / EN buttons
+        const svBtn = document.getElementById('lang-sv-btn');
+        const enBtn = document.getElementById('lang-en-btn');
+        const activeClasses = ['bg-white', 'dark:bg-slate-700', 'text-slate-900', 'dark:text-white', 'shadow-sm'];
+        const inactiveClasses = ['text-slate-600', 'dark:text-slate-300', 'hover:text-slate-900', 'dark:hover:text-white'];
+
+        if (svBtn && enBtn) {
+          const isSv = state.lang === 'sv';
+          svBtn.setAttribute('aria-pressed', String(isSv));
+          enBtn.setAttribute('aria-pressed', String(!isSv));
+
+          activeClasses.forEach((cls) => {
+            svBtn.classList.toggle(cls, isSv);
+            enBtn.classList.toggle(cls, !isSv);
+          });
+          inactiveClasses.forEach((cls) => {
+            svBtn.classList.toggle(cls, !isSv);
+            enBtn.classList.toggle(cls, isSv);
+          });
+        }
+
+        // Update all declarative i18n nodes
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (key && typeof TRANSLATIONS[state.lang][key] === 'string') {
+            el.textContent = TRANSLATIONS[state.lang][key];
+          }
+        });
+        document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+          const key = el.getAttribute('data-i18n-html');
+          if (key && typeof TRANSLATIONS[state.lang][key] === 'string') {
+            el.innerHTML = TRANSLATIONS[state.lang][key];
+          }
+        });
+        document.querySelectorAll('[data-i18n-aria-label]').forEach((el) => {
+          const key = el.getAttribute('data-i18n-aria-label');
+          if (key && typeof TRANSLATIONS[state.lang][key] === 'string') {
+            el.setAttribute('aria-label', TRANSLATIONS[state.lang][key]);
+          }
+        });
+        document.querySelectorAll('[data-i18n-title]').forEach((el) => {
+          const key = el.getAttribute('data-i18n-title');
+          if (key && typeof TRANSLATIONS[state.lang][key] === 'string') {
+            el.setAttribute('title', TRANSLATIONS[state.lang][key]);
+          }
+        });
+
+        // Update dynamic controls
+        const themeLabel = document.getElementById('theme-toggle-label');
+        if (themeLabel) {
+          themeLabel.textContent = state.darkMode ? t('lightMode') : t('darkMode');
+        }
+
+        const dlLabel = document.getElementById('teacher-download-label');
+        if (dlLabel) {
+          dlLabel.textContent = t('downloadBtn');
+        }
+
+        const fastLabel = document.getElementById('fast-mode-label');
+        if (fastLabel) {
+          fastLabel.textContent = state.fastMode ? t('fastModeOn') : t('fastModeOff');
+        }
+
+        const cliInput = document.getElementById('cli-input');
+        if (cliInput) {
+          cliInput.placeholder = state.isTracing ? t('cliPlaceholderBusy') : t('cliPlaceholder');
+        }
+
+        // Refresh welcome banner if user has not entered commands yet
+        if (!state.cliHasUserOutput) {
+          printWelcomeBanner();
+        }
+
+        renderAll();
+      }
+
       function applyFastMode(enabled) {
         state.fastMode = enabled;
         const btn = document.getElementById('fast-mode-toggle-btn');
@@ -1718,7 +1930,7 @@
         if (!btn || !label) return;
 
         btn.setAttribute('aria-pressed', String(enabled));
-        label.textContent = enabled ? 'Snabbläge: På' : 'Snabbläge: Av';
+        label.textContent = enabled ? t('fastModeOn') : t('fastModeOff');
 
         btn.classList.toggle('bg-blue-50', enabled);
         btn.classList.toggle('dark:bg-blue-950/60', enabled);
@@ -1746,7 +1958,7 @@
         if (moonIcon && sunIcon && label) {
           moonIcon.classList.toggle('hidden', isDark);
           sunIcon.classList.toggle('hidden', !isDark);
-          label.textContent = isDark ? 'Ljust läge' : 'Mörkt läge';
+          label.textContent = isDark ? t('lightMode') : t('darkMode');
         }
         renderTopology();
       }
@@ -1771,8 +1983,10 @@
           }
         });
 
-        // 3. Reset transient runtime DOM so students start cleanly
-        docClone.classList.remove('dark');
+        // 3. Reset transient runtime DOM so students start in Swedish + Dark Mode cleanly
+        docClone.setAttribute('lang', 'sv');
+        docClone.classList.add('dark');
+
         const clearIds = [
           'svg-links-layer',
           'svg-interfaces-layer',
@@ -1793,7 +2007,7 @@
         const fastBtn = docClone.querySelector('#fast-mode-toggle-btn');
         const fastLabel = docClone.querySelector('#fast-mode-label');
         if (fastBtn) fastBtn.setAttribute('aria-pressed', 'false');
-        if (fastLabel) fastLabel.textContent = 'Snabbläge: Av';
+        if (fastLabel) fastLabel.textContent = TRANSLATIONS.sv.fastModeOff;
 
         const cliInput = docClone.querySelector('#cli-input');
         if (cliInput) {
@@ -1807,9 +2021,9 @@
         const moonIcon = docClone.querySelector('#theme-icon-moon');
         const sunIcon = docClone.querySelector('#theme-icon-sun');
         const themeLabel = docClone.querySelector('#theme-toggle-label');
-        if (moonIcon) moonIcon.classList.remove('hidden');
-        if (sunIcon) sunIcon.classList.add('hidden');
-        if (themeLabel) themeLabel.textContent = 'Mörkt läge';
+        if (moonIcon) moonIcon.classList.add('hidden');
+        if (sunIcon) sunIcon.classList.remove('hidden');
+        if (themeLabel) themeLabel.textContent = TRANSLATIONS.sv.lightMode;
 
         // 4. Serialize and trigger download
         const htmlContent = '<!DOCTYPE html>\n' + docClone.outerHTML;
@@ -1825,18 +2039,22 @@
 
         const btnLabel = document.getElementById('teacher-download-label');
         if (btnLabel) {
-          const originalText = btnLabel.textContent;
-          btnLabel.textContent = 'Nedladdad ✓';
+          btnLabel.textContent = t('downloadedBtn');
           setTimeout(() => {
-            btnLabel.textContent = originalText;
+            btnLabel.textContent = t('downloadBtn');
           }, 2000);
         }
       }
 
       // =========================================================================
-      // 9. EVENT LISTENERS & INITIALIZATION
+      // 10. EVENT LISTENERS & INITIALIZATION
       // =========================================================================
       function init() {
+        const svBtn = document.getElementById('lang-sv-btn');
+        const enBtn = document.getElementById('lang-en-btn');
+        if (svBtn) svBtn.addEventListener('click', () => applyLanguage('sv'));
+        if (enBtn) enBtn.addEventListener('click', () => applyLanguage('en'));
+
         const themeBtn = document.getElementById('theme-toggle-btn');
         if (themeBtn) {
           themeBtn.addEventListener('click', () => applyTheme(!state.darkMode));
@@ -1953,9 +2171,9 @@
           });
         });
 
+        applyTheme(true);
         applyFastMode(false);
-        printWelcomeBanner();
-        renderAll();
+        applyLanguage('sv');
       }
 
       if (document.readyState === 'loading') {
